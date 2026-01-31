@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Капибарский квест</title>
+<style>
+body {
+  margin: 0;
+  font-family: Comic Sans MS, Arial;
+  background-image: url("https://pngtree.com/freepng/capybara-cartoon-cute_12249347.png"), 
+                    url("https://pngtree.com/freepng/cute-capybara-masbro-enjoy-summer-good-vibes_14995582.png"),
+                    url("https://static.vecteezy.com/system/resources/thumbnails/002/485/623/small/cute-capybara-cartoon-character-png.png");
+  background-repeat: repeat, repeat, repeat;
+  background-size: 120px 120px, 100px 100px, 140px 140px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hidden { display: none; }
+
+.container {
+  background: rgba(255,255,255,0.85);
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #4CAF50;
+  color: white;
+  position: absolute;
+}
+
+#no {
+  background: #ff4444;
+  color: white;
+}
+
+input {
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #333;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="codeScreen">
+  <h2>🦫 КАПИБАРСКИЙ ДОСТУП 🦫</h2>
+  <p>Введи секретное слово:</p>
+  <input id="code" placeholder="секретное слово">
+  <br><br>
+  <button onclick="checkCode()">Проверить</button>
+</div>
+
+<div class="container hidden" id="game">
+  <h2>Мы пойдём в парк аттракционов,<br>когда ты приедешь? 🎢</h2>
+  <button id="no" onclick="sendAnswer('Нет 😢')">Нет</button>
+</div>
+
+<div class="container hidden" id="dialog">
+  <h2 id="text"></h2>
+</div>
+
+<script>
+let step = 0;
+
+function checkCode() {
+  if (document.getElementById("code").value.toLowerCase() === "душнила") {
+    document.getElementById("codeScreen").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    moveYes();
+  } else {
+    alert("Неправильно, попробуй ещё! 😈");
+  }
+}
+
+function moveYes() {
+  const yes = document.createElement("button");
+  yes.id = "yes";
+  yes.innerText = "ДА 💚";
+  document.body.appendChild(yes);
+
+  let moveCount = 0;
+
+  yes.addEventListener("mouseover", () => {
+    if (moveCount < 2) { // убегаем только 2 раза
+      yes.style.left = Math.random() * 70 + "%";
+      yes.style.top = Math.random() * 70 + "%";
+      moveCount++;
+    }
+  });
+
+  yes.onclick = () => {
+    sendAnswer("ДА 💖");
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("dialog").classList.remove("hidden");
+    startChain(yes);
+  };
+}
+
+function startChain(button) {
+  const messages = [
+    "Точно? 🤨",
+    "Прям точно-точно?? 😳",
+    "УВЕРЕН??? 😈",
+    "УРАААА 🎉 ХЕХЕ 🦫💖"
+  ];
+  let i = 0;
+  button.disabled = true; // кнопка больше не кликается
+  button.style.cursor = "default";
+
+  const interval = setInterval(() => {
+    button.innerText = messages[i];
+    i++;
+    if (i >= messages.length) clearInterval(interval);
+  }, 1200);
+}
+
+function sendAnswer(ans) {
+  console.log("Ответ:", ans);
+  // здесь можно подключить Telegram, email или Google Forms
+}
+</script>
+
+</body>
+</html>
